@@ -1,9 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Termos e Privacidade - Tomato Entertainment LTDA</title>
+    <script>
+        (function () {
+            var l = null;
+            try {l = localStorage.getItem('tomato_lang');} catch (e) { }
+            if (l !== 'pt' && l !== 'en') l = ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0) ? 'pt' : 'en';
+            document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+        })();
+    </script>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -13,36 +22,45 @@
             margin: 0;
             padding: 0;
         }
+
         .container {
             max-width: 800px;
             margin: 0 auto;
             padding: 40px 20px;
         }
+
         h1 {
             color: #ff0000;
             text-align: center;
             margin-bottom: 40px;
             font-size: 36px;
         }
+
         h2 {
             color: #ff6b00;
             border-bottom: 1px solid #333;
             padding-bottom: 10px;
             margin-top: 30px;
         }
+
         h3 {
             color: #ffffff;
             margin-top: 20px;
         }
-        p, ul {
+
+        p,
+        ul {
             margin-bottom: 15px;
         }
+
         ul {
             padding-left: 20px;
         }
+
         li {
             margin-bottom: 5px;
         }
+
         .back-button {
             display: inline-block;
             margin-bottom: 30px;
@@ -54,10 +72,12 @@
             border-radius: 5px;
             transition: all 0.3s;
         }
+
         .back-button:hover {
             background: #ff0000;
             color: #ffffff;
         }
+
         .legal-section {
             background: rgba(20, 20, 20, 0.5);
             padding: 30px;
@@ -65,6 +85,53 @@
             margin-bottom: 40px;
             border: 1px solid #333;
         }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid #ff6b00;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lang-btn:hover,
+        .lang-btn.active {
+            background: linear-gradient(135deg, #ff0000, #ff6b00);
+            border-color: transparent;
+        }
+
+        html[lang="pt-BR"] .en {
+            display: none;
+        }
+
+        html[lang="en"] .pt {
+            display: none;
+        }
+
+        .translation-note {
+            font-size: 14px;
+            color: #999;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
         footer {
             text-align: center;
             margin-top: 50px;
@@ -73,21 +140,37 @@
         }
     </style>
 </head>
+
 <body>
 
     <div class="container">
-        <a href="index.html" class="back-button">← Voltar para o Site</a>
+        <div class="top-bar">
+            <a href="index.html" class="back-button"><span class="pt">← Voltar para o Site</span><span class="en">← Back
+                    to Site</span></a>
+            <div class="lang-switch">
+                <button class="lang-btn" data-lang="pt">PT</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+        </div>
 
-        <h1>Documentação Legal</h1>
+        <h1><span class="pt">Documentação Legal</span><span class="en">Legal Documentation</span></h1>
+        <p class="translation-note en">Courtesy translation. In case of any discrepancy, the Portuguese version
+            prevails.</p>
 
-        <div class="legal-section">
+        <div class="legal-section pt">
             <h2>Política de Privacidade</h2>
             <p><strong>Última atualização: 30 de Janeiro de 2026</strong></p>
-            
-            <p>A <strong>TOMATO ENTERTAINMENT LTDA</strong>, inscrita no CNPJ sob o nº <strong>60.979.667/0001-00</strong>, com sede na Rua Santa Catarina, 101, Curitiba - PR ("nós", "nosso"), desenvolve jogos e aplicativos para plataformas mobile e PC (Steam). Esta Política de Privacidade descreve como coletamos, usamos e protegemos suas informações em conformidade com a Lei Geral de Proteção de Dados (LGPD).</p>
+
+            <p>A <strong>TOMATO ENTERTAINMENT LTDA</strong>, inscrita no CNPJ sob o nº
+                <strong>60.979.667/0001-00</strong>, com sede na Rua Santa Catarina, 101, Curitiba - PR ("nós",
+                "nosso"), desenvolve jogos e aplicativos para plataformas mobile e PC (Steam). Esta Política de
+                Privacidade descreve como coletamos, usamos e protegemos suas informações em conformidade com a Lei
+                Geral de Proteção de Dados (LGPD).
+            </p>
 
             <h3>1. Coleta de Dados</h3>
-            <p>Nossos jogos coletam dados técnicos automaticamente para garantir o funcionamento e melhoria dos serviços, incluindo:</p>
+            <p>Nossos jogos coletam dados técnicos automaticamente para garantir o funcionamento e melhoria dos
+                serviços, incluindo:</p>
             <ul>
                 <li>Identificadores do dispositivo e sistema operacional.</li>
                 <li>Dados de falhas (Crash logs) e desempenho.</li>
@@ -95,7 +178,8 @@
             </ul>
 
             <h3>2. Direitos do Usuário (LGPD e GDPR)</h3>
-            <p>Em conformidade com a legislação aplicável, garantimos aos usuários os seguintes direitos sobre seus dados pessoais:</p>
+            <p>Em conformidade com a legislação aplicável, garantimos aos usuários os seguintes direitos sobre seus
+                dados pessoais:</p>
             <ul>
                 <li>Acesso, correção ou exclusão de dados.</li>
                 <li>Revogação de consentimento para coleta de dados não essenciais.</li>
@@ -103,40 +187,141 @@
             </ul>
 
             <h3>3. Serviços de Terceiros</h3>
-            <p>Para nossos jogos distribuídos via Steam, a Valve Corporation pode coletar dados conforme sua própria política de privacidade. A Tomato Entertainment LTDA não armazena dados pessoais de pagamento; todas as transações financeiras são processadas exclusivamente pela plataforma (Steam).</p>
+            <p>Para nossos jogos distribuídos via Steam, a Valve Corporation pode coletar dados conforme sua própria
+                política de privacidade. A Tomato Entertainment LTDA não armazena dados pessoais de pagamento; todas as
+                transações financeiras são processadas exclusivamente pela plataforma (Steam).</p>
 
             <h3>4. Contato</h3>
-            <p>Para dúvidas sobre privacidade ou exercício de direitos de dados, entre em contato através do e-mail oficial: <strong>tomatoentertainment@tomatoent.com</strong>.</p>
+            <p>Para dúvidas sobre privacidade ou exercício de direitos de dados, entre em contato através do e-mail
+                oficial: <strong>tomatoentertainment@tomatoent.com</strong>.</p>
         </div>
 
-        <div class="legal-section">
+        <div class="legal-section en">
+            <h2>Privacy Policy</h2>
+            <p><strong>Last updated: January 30, 2026</strong></p>
+
+            <p><strong>TOMATO ENTERTAINMENT LTDA</strong>, registered under CNPJ No.
+                <strong>60.979.667/0001-00</strong>, headquartered at Rua Santa Catarina, 101, Curitiba - PR, Brazil
+                ("we", "our"), develops games and applications for mobile and PC (Steam) platforms. This Privacy Policy
+                describes how we collect, use and protect your information in compliance with the Brazilian General Data
+                Protection Law (LGPD).
+            </p>
+
+            <h3>1. Data Collection</h3>
+            <p>Our games automatically collect technical data to ensure the operation and improvement of our services,
+                including:</p>
+            <ul>
+                <li>Device and operating system identifiers.</li>
+                <li>Crash logs and performance data.</li>
+                <li>Game progress and achievements (processed via Steam Cloud or Google Play Games).</li>
+            </ul>
+
+            <h3>2. User Rights (LGPD and GDPR)</h3>
+            <p>In accordance with applicable law, we guarantee users the following rights regarding their personal data:
+            </p>
+            <ul>
+                <li>Access, correction or deletion of data.</li>
+                <li>Withdrawal of consent for the collection of non-essential data.</li>
+                <li>Data portability, where applicable.</li>
+            </ul>
+
+            <h3>3. Third-Party Services</h3>
+            <p>For our games distributed via Steam, Valve Corporation may collect data under its own privacy policy.
+                Tomato Entertainment LTDA does not store personal payment data; all financial transactions are processed
+                exclusively by the platform (Steam).</p>
+
+            <h3>4. Contact</h3>
+            <p>For questions about privacy or to exercise your data rights, contact us at the official email:
+                <strong>tomatoentertainment@tomatoent.com</strong>.
+            </p>
+        </div>
+
+        <div class="legal-section pt">
             <h2>Termos de Uso (EULA)</h2>
-            
+
             <h3>1. Aceitação dos Termos</h3>
-            <p>Ao baixar, instalar ou jogar qualquer produto da <strong>TOMATO ENTERTAINMENT LTDA</strong>, você concorda com estes termos em sua totalidade.</p>
+            <p>Ao baixar, instalar ou jogar qualquer produto da <strong>TOMATO ENTERTAINMENT LTDA</strong>, você
+                concorda com estes termos em sua totalidade.</p>
 
             <h3>2. Licença de Uso</h3>
-            <p>Concedemos a você uma licença pessoal, não exclusiva, intransferível e revogável para usar nossos jogos para entretenimento pessoal e não comercial. É estritamente proibido:</p>
+            <p>Concedemos a você uma licença pessoal, não exclusiva, intransferível e revogável para usar nossos jogos
+                para entretenimento pessoal e não comercial. É estritamente proibido:</p>
             <ul>
                 <li>Descompilar, fazer engenharia reversa ou modificar o código do jogo.</li>
                 <li>Redistribuir, alugar ou vender cópias do jogo sem autorização prévia por escrito.</li>
-                <li>Utilizar softwares de trapaça (cheats), hacks ou automação que interfiram na experiência original.</li>
+                <li>Utilizar softwares de trapaça (cheats), hacks ou automação que interfiram na experiência original.
+                </li>
             </ul>
 
             <h3>3. Propriedade Intelectual</h3>
-            <p>Todo o conteúdo, incluindo design, arte, código, música e a marca registrada "Tomato Entertainment" são de propriedade exclusiva da <strong>TOMATO ENTERTAINMENT LTDA</strong> e protegidos por leis internacionais de direitos autorais.</p>
+            <p>Todo o conteúdo, incluindo design, arte, código, música e a marca registrada "Tomato Entertainment" são
+                de propriedade exclusiva da <strong>TOMATO ENTERTAINMENT LTDA</strong> e protegidos por leis
+                internacionais de direitos autorais.</p>
 
             <h3>4. Foro e Legislação Aplicável</h3>
-            <p>Estes termos são regidos pelas leis da República Federativa do Brasil. Fica eleito o foro da comarca de <strong>Curitiba, Paraná</strong>, para resolver quaisquer disputas decorrentes deste contrato.</p>
+            <p>Estes termos são regidos pelas leis da República Federativa do Brasil. Fica eleito o foro da comarca de
+                <strong>Curitiba, Paraná</strong>, para resolver quaisquer disputas decorrentes deste contrato.
+            </p>
 
             <h3>5. Alterações</h3>
-            <p>Reservamo-nos o direito de atualizar estes termos a qualquer momento para refletir mudanças legais ou operacionais. O uso contínuo de nossos jogos constitui aceitação dos novos termos.</p>
+            <p>Reservamo-nos o direito de atualizar estes termos a qualquer momento para refletir mudanças legais ou
+                operacionais. O uso contínuo de nossos jogos constitui aceitação dos novos termos.</p>
+        </div>
+
+        <div class="legal-section en">
+            <h2>Terms of Use (EULA)</h2>
+
+            <h3>1. Acceptance of Terms</h3>
+            <p>By downloading, installing or playing any product of <strong>TOMATO ENTERTAINMENT LTDA</strong>, you
+                agree to these terms in their entirety.</p>
+
+            <h3>2. License</h3>
+            <p>We grant you a personal, non-exclusive, non-transferable and revocable license to use our games for
+                personal, non-commercial entertainment. The following is strictly prohibited:</p>
+            <ul>
+                <li>Decompiling, reverse engineering or modifying the game code.</li>
+                <li>Redistributing, renting or selling copies of the game without prior written authorization.</li>
+                <li>Using cheat software, hacks or automation that interfere with the original experience.</li>
+            </ul>
+
+            <h3>3. Intellectual Property</h3>
+            <p>All content, including design, art, code, music and the registered trademark "Tomato Entertainment", is
+                the exclusive property of <strong>TOMATO ENTERTAINMENT LTDA</strong> and is protected by international
+                copyright laws.</p>
+
+            <h3>4. Governing Law and Jurisdiction</h3>
+            <p>These terms are governed by the laws of the Federative Republic of Brazil. The courts of the judicial
+                district of <strong>Curitiba, Paraná</strong>, are elected to resolve any disputes arising from this
+                agreement.</p>
+
+            <h3>5. Changes</h3>
+            <p>We reserve the right to update these terms at any time to reflect legal or operational changes. Continued
+                use of our games constitutes acceptance of the new terms.</p>
         </div>
 
         <footer>
-            <p>&copy; 2026 Tomato Entertainment LTDA. Todos os direitos reservados.</p>
+            <p class="pt">&copy; 2026 Tomato Entertainment LTDA. Todos os direitos reservados.</p>
+            <p class="en">&copy; 2026 Tomato Entertainment LTDA. All rights reserved.</p>
         </footer>
     </div>
 
+    <script>
+        (function () {
+            var titles = {pt: 'Termos e Privacidade - Tomato Entertainment LTDA', en: 'Terms and Privacy - Tomato Entertainment LTDA'};
+            function setLang(lang) {
+                document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+                document.title = titles[lang];
+                document.querySelectorAll('.lang-btn').forEach(function (b) {
+                    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+                });
+                try {localStorage.setItem('tomato_lang', lang);} catch (e) { }
+            }
+            document.querySelectorAll('.lang-btn').forEach(function (b) {
+                b.addEventListener('click', function () {setLang(b.getAttribute('data-lang'));});
+            });
+            setLang(document.documentElement.lang === 'en' ? 'en' : 'pt');
+        })();
+    </script>
 </body>
+
 </html>

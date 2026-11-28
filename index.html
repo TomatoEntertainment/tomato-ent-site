@@ -291,6 +291,31 @@
             color: #ff6b00;
         }
 
+        .lang-switch {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            margin-left: 10px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 107, 0, 0.5);
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lang-btn:hover,
+        .lang-btn.active {
+            background: linear-gradient(135deg, #ff0000, #ff6b00);
+            border-color: transparent;
+        }
+
         .hero {
             position: relative;
             min-height: 100vh;
@@ -718,6 +743,13 @@
                 font-size: 24px;
             }
 
+            nav {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+            }
+
             .hero {
                 padding: 0 30px;
                 min-height: 80vh;
@@ -813,9 +845,13 @@
     <header>
         <div class="logo">🍅 TOMATO</div>
         <nav>
-            <a href="#games">Jogos</a>
-            <a href="#sobre">Sobre</a>
-            <a href="#contato">Contato</a>
+            <a href="#games" data-i18n="nav_games">Jogos</a>
+            <a href="#sobre" data-i18n="nav_about">Sobre</a>
+            <a href="#contato" data-i18n="nav_contact">Contato</a>
+            <div class="lang-switch">
+                <button class="lang-btn" data-lang="pt" aria-label="Português">PT</button>
+                <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+            </div>
         </nav>
     </header>
 
@@ -825,13 +861,13 @@
                 <span class="title-top">TOMATO</span>
                 <span class="title-bottom">ENTERTAINMENT</span>
             </h1>
-            <p>Desenvolvendo experiências digitais extraordinárias</p>
-            <a href="#games" class="cta-button">Explorar Jogos</a>
+            <p data-i18n="hero_sub">Desenvolvendo experiências digitais extraordinárias</p>
+            <a href="#games" class="cta-button" data-i18n="cta">Explorar Jogos</a>
         </div>
     </section>
 
     <section id="games" class="games-section">
-        <h2 class="section-title">Nossos Jogos</h2>
+        <h2 class="section-title" data-i18n="games_title">Nossos Jogos</h2>
         <div class="games-grid">
             <a href="https://play.google.com/store/apps/details?id=com.TomatoEntertainment.FlappySpace&hl="
                 target="_blank" class="game-card">
@@ -841,10 +877,10 @@
                         style="width: 100%; height: 100%; object-fit: cover; background: linear-gradient(135deg, #1a0033, #330066);">
                 </div>
                 <div class="game-info">
-                    <span class="game-badge">DISPONÍVEL</span>
+                    <span class="game-badge" data-i18n="badge_available">DISPONÍVEL</span>
                     <h3>Flappy Space</h3>
-                    <p>Bem-vindo ao Flappy Space! Toque para desviar de meteoros. Desbloqueie novas naves e bata o seu
-                        recorde. Até onde consegue voar?</p>
+                    <p data-i18n="flappy_desc">Bem-vindo ao Flappy Space! Toque para desviar de meteoros. Desbloqueie
+                        novas naves e bata o seu recorde. Até onde consegue voar?</p>
                 </div>
             </a>
             <a href="https://store.steampowered.com/app/4384320/BioTech_Labs/" target="_blank" class="game-card">
@@ -853,11 +889,11 @@
                         style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
                 <div class="game-info">
-                    <span class="game-badge">DISPONIVEL</span>
+                    <span class="game-badge" data-i18n="badge_available">DISPONÍVEL</span>
                     <h3>BioTech Labs</h3>
-                    <p>Você é um funcionário em um laboratório de pesquisa biológica. Após uma falha no sistema de
-                        contenção, vários experimentos escaparam e estão vindo em sua direção. Agora você deve
-                        sobreviver até a ajuda chegar... ou morrer tentando!</p>
+                    <p data-i18n="biotech_desc">Você é um funcionário em um laboratório de pesquisa biológica. Após uma
+                        falha no sistema de contenção, vários experimentos escaparam e estão vindo em sua direção. Agora
+                        você deve sobreviver até a ajuda chegar... ou morrer tentando!</p>
                 </div>
             </a>
             <div class="game-card" style="cursor: default;">
@@ -866,33 +902,32 @@
                         style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
                 <div class="game-info">
-                    <span class="game-badge coming-soon-badge">EM BREVE</span>
+                    <span class="game-badge coming-soon-badge" data-i18n="badge_soon">EM BREVE</span>
                     <h3>Dogão</h3>
-                    <p>Monte o seu próprio carrinho de cachorro-quente e prepare o dogão brasileiro de verdade, atenda
-                        os clientes famintos e
-                        faça o seu negócio crescer!</p>
+                    <p data-i18n="dogao_desc">Monte o seu próprio carrinho de cachorro-quente e prepare o dogão
+                        brasileiro de verdade, atenda os clientes famintos e faça o seu negócio crescer!</p>
                 </div>
             </div>
         </div>
     </section>
 
     <section id="sobre" class="about-section">
-        <h2 class="section-title">Sobre Nós</h2>
+        <h2 class="section-title" data-i18n="about_title">Sobre Nós</h2>
         <div class="about-content">
             <div class="about-text">
-                <p>A Tomato Entertainment é uma empresa Brasileira fundada em 2025 e somos um estúdio independente
-                    dedicado a desenvolver jogos de variados estilos.</p>
+                <p data-i18n="about_1">A Tomato Entertainment é uma empresa Brasileira fundada em 2025 e somos um
+                    estúdio independente dedicado a desenvolver jogos de variados estilos.</p>
 
-                <p>Nossa equipe é formada por desenvolvedores, artistas e designers talentosos que compartilham uma
-                    visão comum: transformar ideias criativas em jogos extraordinários que deixam uma marca duradoura na
-                    indústria.</p>
+                <p data-i18n="about_2">Nossa equipe é formada por desenvolvedores, artistas e designers talentosos que
+                    compartilham uma visão comum: transformar ideias criativas em jogos extraordinários que deixam uma
+                    marca duradoura na indústria.</p>
 
-                <p>Fazemos nossos jogos da melhor forma e com todo o carinho para que cada jogador tenha a melhor
-                    experiência ao jogar nossos jogos. Cada projeto é uma nova oportunidade de ultrapassar limites e
-                    surpreender nossa comunidade.</p>
+                <p data-i18n="about_3">Fazemos nossos jogos da melhor forma e com todo o carinho para que cada jogador
+                    tenha a melhor experiência ao jogar nossos jogos. Cada projeto é uma nova oportunidade de
+                    ultrapassar limites e surpreender nossa comunidade.</p>
 
-                <p>Acreditamos que os melhores jogos nascem da colaboração, criatividade e dedicação incansável à
-                    excelência. É isso que nos move todos os dias.</p>
+                <p data-i18n="about_4">Acreditamos que os melhores jogos nascem da colaboração, criatividade e dedicação
+                    incansável à excelência. É isso que nos move todos os dias.</p>
             </div>
             <div class="about-image">
                 <img src="PixelArtTomato.jpeg" alt="Pixel Art Tomato Logo">
@@ -901,10 +936,10 @@
     </section>
 
     <footer id="contato" style="text-align: center;">
-        <p>© 2026 Tomato Entertainment. Todos os direitos reservados.</p>
+        <p data-i18n="footer_rights">© 2026 Tomato Entertainment. Todos os direitos reservados.</p>
 
         <p style="margin: 15px 0;">
-            <span style="color: #ff0000;">Contato:</span>
+            <span style="color: #ff0000;" data-i18n="contact_label">Contato:</span>
             <a href="mailto:tomatoentertainment@tomatoent.com"
                 style="color: #ffffff; text-decoration: none; transition: color 0.3s;"
                 onmouseover="this.style.color='#ff6b00'" onmouseout="this.style.color='#ffffff'">
@@ -944,13 +979,80 @@
         </div>
 
         <p style="margin-top: 20px; font-size: 12px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
-            <a href="legal.html" style="color: #666; text-decoration: none;" onmouseover="this.style.color='#ff0000'"
-                onmouseout="this.style.color='#666'">
+            <a href="legal.html" data-i18n="legal_link" style="color: #666; text-decoration: none;"
+                onmouseover="this.style.color='#ff0000'" onmouseout="this.style.color='#666'">
                 Política de Privacidade e Termos de Uso
             </a>
         </p>
     </footer>
 
+
+    <script>
+        (function () {
+            var T = {
+                pt: {
+                    title: 'Tomato Entertainment - Jogos Digitais',
+                    nav_games: 'Jogos', nav_about: 'Sobre', nav_contact: 'Contato',
+                    hero_sub: 'Desenvolvendo experiências digitais extraordinárias',
+                    cta: 'Explorar Jogos',
+                    games_title: 'Nossos Jogos', about_title: 'Sobre Nós',
+                    badge_available: 'DISPONÍVEL', badge_soon: 'EM BREVE',
+                    flappy_desc: 'Bem-vindo ao Flappy Space! Toque para desviar de meteoros. Desbloqueie novas naves e bata o seu recorde. Até onde consegue voar?',
+                    biotech_desc: 'Você é um funcionário em um laboratório de pesquisa biológica. Após uma falha no sistema de contenção, vários experimentos escaparam e estão vindo em sua direção. Agora você deve sobreviver até a ajuda chegar... ou morrer tentando!',
+                    dogao_desc: 'Monte o seu próprio carrinho de cachorro-quente e prepare o dogão brasileiro de verdade, com purê, milho, ervilha, batata palha, queijo ralado e muito molho. Atenda os clientes famintos e faça o seu negócio crescer!',
+                    about_1: 'A Tomato Entertainment é uma empresa Brasileira fundada em 2025 e somos um estúdio independente dedicado a desenvolver jogos de variados estilos.',
+                    about_2: 'Nossa equipe é formada por desenvolvedores, artistas e designers talentosos que compartilham uma visão comum: transformar ideias criativas em jogos extraordinários que deixam uma marca duradoura na indústria.',
+                    about_3: 'Fazemos nossos jogos da melhor forma e com todo o carinho para que cada jogador tenha a melhor experiência ao jogar nossos jogos. Cada projeto é uma nova oportunidade de ultrapassar limites e surpreender nossa comunidade.',
+                    about_4: 'Acreditamos que os melhores jogos nascem da colaboração, criatividade e dedicação incansável à excelência. É isso que nos move todos os dias.',
+                    footer_rights: '© 2026 Tomato Entertainment. Todos os direitos reservados.',
+                    contact_label: 'Contato:',
+                    legal_link: 'Política de Privacidade e Termos de Uso'
+                },
+                en: {
+                    title: 'Tomato Entertainment - Digital Games',
+                    nav_games: 'Games', nav_about: 'About', nav_contact: 'Contact',
+                    hero_sub: 'Creating extraordinary digital experiences',
+                    cta: 'Explore Games',
+                    games_title: 'Our Games', about_title: 'About Us',
+                    badge_available: 'AVAILABLE', badge_soon: 'COMING SOON',
+                    flappy_desc: 'Welcome to Flappy Space! Tap to dodge meteors. Unlock new ships and beat your high score. How far can you fly?',
+                    biotech_desc: 'You are an employee at a biological research lab. After a containment system failure, several experiments have escaped and are coming for you. Now you must survive until help arrives... or die trying!',
+                    dogao_desc: 'Build your own hot dog cart and make a real Brazilian dogão, serve hungry customers and grow your business!',
+                    about_1: 'Tomato Entertainment is a Brazilian company founded in 2025. We are an independent studio dedicated to developing games in a variety of styles.',
+                    about_2: 'Our team is made up of talented developers, artists and designers who share a common vision: turning creative ideas into extraordinary games that leave a lasting mark on the industry.',
+                    about_3: 'We make our games the best way we can, with all our care, so that every player has the best experience playing them. Each project is a new opportunity to push limits and surprise our community.',
+                    about_4: 'We believe the best games are born from collaboration, creativity and relentless dedication to excellence. That is what drives us every day.',
+                    footer_rights: '© 2026 Tomato Entertainment. All rights reserved.',
+                    contact_label: 'Contact:',
+                    legal_link: 'Privacy Policy and Terms of Use'
+                }
+            };
+
+            function setLang(lang) {
+                var d = T[lang];
+                document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+                document.title = d.title;
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    var k = el.getAttribute('data-i18n');
+                    if (d[k] !== undefined) el.textContent = d[k];
+                });
+                document.querySelectorAll('.lang-btn').forEach(function (b) {
+                    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+                });
+                try {localStorage.setItem('tomato_lang', lang);} catch (e) { }
+            }
+
+            var saved = null;
+            try {saved = localStorage.getItem('tomato_lang');} catch (e) { }
+            var lang = (saved === 'pt' || saved === 'en') ? saved
+                : ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
+
+            document.querySelectorAll('.lang-btn').forEach(function (b) {
+                b.addEventListener('click', function () {setLang(b.getAttribute('data-lang'));});
+            });
+            setLang(lang);
+        })();
+    </script>
 </body>
 
 </html>
